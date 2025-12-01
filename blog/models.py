@@ -1,0 +1,51 @@
+from django.db import models
+from django.utils import timezone
+from django.contrib.auth.models import User
+from django.urls import reverse
+
+
+# created managers
+class PublishedManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(status=self.model.Status.PUBLISHED)
+
+
+# Create your models here.
+
+class Post(models.Model):
+    # STATUS_IS_CHOICESS = [
+    #     ("DR","darft"),
+    #     ("PB","published"),
+    #     ("RJ","rejected"),
+    # ]
+
+    class Status(models.TextChoices):
+        DRAFT = "DR", 'draft'
+        PUBLISHED = "PB", 'published'
+        REJECTED = "RJ", 'rejected'
+
+    # relations
+    author = models.ForeignKey(to=User, on_delete=models.CASCADE, related_name="user_post")
+    title = models.CharField(max_length=255)
+    des = models.TextField()
+    slug = models.SlugField()
+    puplish = models.DateTimeField(default=timezone.now)
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+    status = models.CharField(max_length=2, default=Status.DRAFT, choices=Status.choices)
+
+    objects = models.Manager()
+    puplished = PublishedManager()
+
+    class Meta:
+        ordering = ['-puplish']
+        indexes = [
+            models.Index(fields=['-puplish'])
+
+        ]
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("blog:post_detail", args=[self.id])

@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>blog | {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block head %}{% endblock %}
+
+
+</head>
+<body>
+{% include 'partials/header.html' %}
+{% include 'partials/navigations.html' %}
+
+{% block content %}
+
+
+{% endblock %}
+
+
+
+{% include 'partials/footer.html' %}
+<h5>سلام دوستان عزیزم وقتتون بخیر</h5>
+<h5>این یک فوتر برای وب سایت است</h5>
+</body>
+</html>

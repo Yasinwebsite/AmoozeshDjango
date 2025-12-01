@@ -1,0 +1,22 @@
+{% extends 'parent/base.html' %}
+{% block title %}
+post detail
+{% endblock %}
+{% block content %}
+<hr>
+
+
+<h1>{{ post.title }}</h1>
+<p>{{ post.des }}</p>
+<p>{{ post.slug }}</p>
+<p>{{ post.puplish }}</p>
+<p>{{ post.created }}</p>
+<p>{{ post.updated }}</p>
+<p>{{ post.status | truncatewords:5 }}</p>
+
+
+
+
+<hr>
+
+{% endblock %}
