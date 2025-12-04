@@ -10,15 +10,14 @@ class PublishedManager(models.Manager):
         return super().get_queryset().filter(status=self.model.Status.PUBLISHED)
 
 
+class DraftManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(status=Post.Status.DRAFT)
+
+
 # Create your models here.
 
 class Post(models.Model):
-    # STATUS_IS_CHOICESS = [
-    #     ("DR","darft"),
-    #     ("PB","published"),
-    #     ("RJ","rejected"),
-    # ]
-
     class Status(models.TextChoices):
         DRAFT = "DR", 'draft'
         PUBLISHED = "PB", 'published'
@@ -36,6 +35,9 @@ class Post(models.Model):
 
     objects = models.Manager()
     puplished = PublishedManager()
+
+    objects1 = models.Manager()
+    drafted = DraftManager()
 
     class Meta:
         ordering = ['-puplish']

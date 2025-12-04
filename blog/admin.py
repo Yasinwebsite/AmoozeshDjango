@@ -15,5 +15,5 @@ class PostAdmin(admin.ModelAdmin):
     date_hierarchy = "puplish"
     # slug یا برای یوارال پنل ادمین
     prepopulated_fields = {"slug": ["title"]}
-    # list_editable = ["puplish"]
+    list_editable = ["status"]
     list_display_links = ["title"]
